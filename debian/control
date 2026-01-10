@@ -1,4 +1,4 @@
-Source: ofono-binder-plugin-ext-qti
+Source: ofono-binder-plugin-ext-qti-aidl
 Section: libs
 Priority: optional
 Maintainer: Cédric Bellegarde <cedric.bellegarde@adishatz.org>
@@ -12,11 +12,12 @@ Build-Depends: debhelper-compat (= 12),
                libofonobinderpluginext-dev,
 Standards-Version: 3.8.4
 
-Package: ofono-binder-plugin-ext-qti
+Package: ofono-binder-plugin-ext-qti-aidl
 Section: libs
 Architecture: any
 Depends: ${shlibs:Depends},
          ${misc:Depends},
+Conflicts: ofono-binder-plugin-ext-qti
 Description: qti IRadio extension for ofono-binder-plugin
  Extends ofono-binder-plugin to interface with IMS
- implementation on devices that provide qtiRadioExt.
+ implementation on devices that provide qtiRadioExt (AIDL).
