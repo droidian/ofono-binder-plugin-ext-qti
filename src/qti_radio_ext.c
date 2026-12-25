@@ -888,6 +888,8 @@ qti_radio_ext_result_request_submit(
             /* Success */
             return req_id;
         }
+        /* On failure the caller still owns user_data and frees it */
+        req->base.destroy = NULL;
         g_hash_table_remove(self->requests, KEY(req_id));
     }
     return 0;
