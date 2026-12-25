@@ -233,9 +233,11 @@ qti_ims_get_registrations(
     // get updated state
     QtiImsResultRequest* req = qti_ims_result_request_new(ext,
         NULL, NULL, self);
-    qti_radio_ext_get_ims_reg_state(self->radio_ext,
+    if (!qti_radio_ext_get_ims_reg_state(self->radio_ext,
         qti_ims_reg_status_response,
-        qti_ims_result_request_destroy, req);
+        qti_ims_result_request_destroy, req)) {
+        qti_ims_result_request_free(req);
+    }
 
     DBG("Get reg state %d", self->ims_state);
 }
@@ -282,9 +284,11 @@ qti_ims_cancel(
 
     /*
      * Cancel a pending operation identified by the id returned by the
-     * above qti_ims_set_registration() call.
+     * above qti_ims_set_registration() call. ofono cancels the request
+     * when it removes the IMS atom; a late response must not reach it.
      */
     DBG("%s %u", self->slot, id);
+    qti_radio_ext_cancel(self->radio_ext, id);
 }
 
 static
